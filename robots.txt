@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://godelcomplete9.github.io/smenos/sitemap.xml
