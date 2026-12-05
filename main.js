@@ -11,19 +11,9 @@ const CONFIG = {
   siteUrl: 'https://godelcomplete9.github.io/smenos/',
 
   contact: {
-    // WhatsApp: 10 dígitos, sin +52 ni espacios. Ej. '9991234567'.
-    // Si lo dejas vacío, los botones abren WhatsApp para elegir el contacto.
-    whatsapp: '',
     email: '',      // Ej. 'hola@tudominio.mx' (vacío = no se muestra)
     linkedin: '',   // URL completa de LinkedIn (vacío = no se muestra)
     github: 'godelcomplete9',
-  },
-
-  // Mensajes prellenados de WhatsApp
-  messages: {
-    default: 'Hola, Smenos. Me interesa el diagnóstico gratis de 15 minutos.',
-    plan: 'Hola, Smenos. Me interesa el plan {plan}. ¿Podemos agendar el diagnóstico gratis de 15 minutos?',
-    founders: 'Hola, Smenos. Me interesa ser cliente fundador (uno de los primeros 3 pilotos).',
   },
 
   // Precios "desde", MXN + IVA
@@ -33,8 +23,6 @@ const CONFIG = {
                 note: 'Piloto: cuenta solo a los empleados del área del piloto (hasta ~500 archivos). No incluye el equipo.' },
     empresa:  { name: 'Empresa',           setup: 50000, monthly: 6000,
                 note: 'Empresa: toda la empresa, con permisos por rol y sincronización automática. No incluye el equipo.' },
-    dedicado: { name: 'Servidor dedicado', setup: 90000, monthly: 10000,
-                note: 'Servidor dedicado: para mucho volumen o varias sucursales. No incluye el equipo.' },
   },
 
   calculator: {
@@ -99,33 +87,11 @@ const fmtNum = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 });
 const money = (n) => fmtMoney.format(Math.round(n)).replace('-', '−');
 const hours = (n) => `${fmtInt.format(Math.round(n))} h`;
 
-function waLink(text) {
-  const digits = String(CONFIG.contact.whatsapp || '').replace(/\D/g, '');
-  const base = digits.length === 10 ? `https://wa.me/52${digits}` : 'https://wa.me/';
-  return `${base}?text=${encodeURIComponent(text)}`;
-}
-
 /* ==========================================================
-   Contacto, precios y enlaces de WhatsApp
+   Contacto y precios
    ========================================================== */
 function setupContact() {
-  $$('[data-wa]').forEach((a) => {
-    const kind = a.dataset.wa;
-    let text = CONFIG.messages.default;
-    if (kind === 'founders') text = CONFIG.messages.founders;
-    if (kind.startsWith('plan:')) {
-      const plan = CONFIG.plans[kind.slice(5)];
-      if (plan) text = CONFIG.messages.plan.replace('{plan}', plan.name);
-    }
-    a.href = waLink(text);
-  });
-
   const c = CONFIG.contact;
-  const wa = String(c.whatsapp || '').replace(/\D/g, '');
-  const waEl = $('[data-contact="whatsapp"]');
-  if (waEl && wa.length === 10) {
-    waEl.textContent = `+52 ${wa.slice(0, 3)} ${wa.slice(3, 6)} ${wa.slice(6)}`;
-  }
   if (c.email) {
     const li = $('[data-if="email"]');
     li.hidden = false;
@@ -290,7 +256,6 @@ function update() {
     : 'Todavía no conviene';
 
   renderFormulas(r, plan);
-  $('#wa-calc').href = waLink(calcMessage(r, plan));
 }
 
 function renderFormulas(r, plan) {
@@ -308,24 +273,6 @@ function renderFormulas(r, plan) {
   ];
   items.push('Todos los planes son 100% locales; el cálculo no incluye el costo del equipo.');
   $('#formulas').innerHTML = items.map((t) => `<li><span>${t}</span></li>`).join('');
-}
-
-function calcMessage(r, plan) {
-  const s = state;
-  const lines = [
-    'Hola, Smenos. Hice mi cálculo en su sitio (IA 100% local):',
-    `• Plan: ${plan.name}`,
-    `• ${fmtNum.format(s.employees)} empleados, ${fmtNum.format(s.hours)} h/semana buscando, ${money(s.cost)}/h, ${fmtNum.format(s.recover)}% recuperado`,
-    `• Horas recuperadas: ${hours(r.horasRecuperadas)} al año (${fmtInt.format(Math.round(r.jornadas))} jornadas)`,
-    `• Ahorro estimado: ${money(r.ahorroAnual)} al año (${money(r.ahorroMensual)}/mes)`,
-    `• Costo año 1: ${money(r.costoAnio1)} · Neto año 1: ${money(r.netoAnio1)}`,
-    r.conviene
-      ? `• Se recupera en ${fmtDec1.format(r.meses)} meses · Desde el año 2: ${money(r.netoAnio2)} netos al año`
-      : '• Con estos números el plan todavía no conviene',
-    '• Sin incluir el equipo',
-    '¿Platicamos?',
-  ];
-  return lines.join('\n');
 }
 
 /* ==========================================================
@@ -432,22 +379,6 @@ function setupScroll() {
     reveals.forEach((el) => io.observe(el));
   }
 
-  const fab = $('.wa-float');
-  const hero = $('.hero-actions');
-  if (fab && hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      fab.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(hero);
-  } else if (fab) {
-    fab.classList.add('is-visible');
-  }
-
-  // En móvil, el resumen fijo de la calculadora sustituye al botón flotante
-  const form = $('#calc-form');
-  if (fab && form && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => fab.classList.toggle('is-hidden-calc', e.isIntersecting))
-      .observe(form);
-  }
 }
 
 /* ========================================================== */
