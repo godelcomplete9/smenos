@@ -11,18 +11,33 @@ const CONFIG = {
   siteUrl: 'https://godelcomplete9.github.io/smenos/',
 
   contact: {
-    email: '',      // Ej. 'hola@tudominio.mx' (vacío = no se muestra)
+    email: 'andresulloa97@gmail.com', // vacío = se ocultan los botones de correo
     linkedin: '',   // URL completa de LinkedIn (vacío = no se muestra)
     github: 'godelcomplete9',
   },
 
+  // Correos prellenados de los botones «Diagnóstico gratis»
+  mail: {
+    default:  { subject: 'Diagnóstico gratis de 15 min',
+                body: 'Hola, Smenos. Me interesa el diagnóstico gratis de 15 minutos.\n\nEmpresa:\nNúmero de empleados:\nTeléfono (opcional):\n' },
+    plan:     { subject: 'Diagnóstico gratis · plan {plan}',
+                body: 'Hola, Smenos. Me interesa el plan {plan}. ¿Podemos agendar el diagnóstico gratis de 15 minutos?\n\nEmpresa:\nNúmero de empleados:\n' },
+    founders: { subject: 'Quiero ser cliente fundador',
+                body: 'Hola, Smenos. Me interesa ser cliente fundador (uno de los primeros 3 pilotos).\n\nEmpresa:\nÁrea para el piloto:\n' },
+    calc:     { subject: 'Mi cálculo de ahorro · plan {plan}' },
+  },
+
   // Precios "desde", MXN + IVA
   plans: {
-    // Todos los planes son 100% locales; el equipo se cotiza aparte.
-    piloto:   { name: 'Piloto',            setup: 25000, monthly: 3500,
-                note: 'Piloto: cuenta solo a los empleados del área del piloto (hasta ~500 archivos). No incluye el equipo.' },
-    empresa:  { name: 'Empresa',           setup: 50000, monthly: 6000,
-                note: 'Empresa: toda la empresa, con permisos por rol y sincronización automática. No incluye el equipo.' },
+    // Todos los planes son 100% locales.
+    // Piloto y Empresa corren en una laptop de la empresa (sin comprar equipo).
+    piloto:    { name: 'Piloto',         setup: 25000, monthly: 3500,
+                 note: 'Piloto: cuenta solo a los empleados del área del piloto (hasta ~500 archivos). Corre en una laptop de tu empresa.' },
+    empresa:   { name: 'Empresa',        setup: 50000, monthly: 6000,
+                 note: 'Empresa: toda la empresa, con permisos por rol y sincronización automática. Corre en una laptop de tu empresa.' },
+    // Plan de baja latencia y alta velocidad: equipo dedicado que configuramos (equipo aparte).
+    velocidad: { name: 'Alta velocidad', setup: 80000, monthly: 10000,
+                 note: 'Alta velocidad: baja latencia y más usuarios a la vez. El cálculo no incluye el costo del equipo.' },
   },
 
   calculator: {
@@ -87,11 +102,34 @@ const fmtNum = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 });
 const money = (n) => fmtMoney.format(Math.round(n)).replace('-', '−');
 const hours = (n) => `${fmtInt.format(Math.round(n))} h`;
 
+function mailLink(subject, body) {
+  const q = [`subject=${encodeURIComponent(subject)}`];
+  if (body) q.push(`body=${encodeURIComponent(body)}`);
+  return `mailto:${CONFIG.contact.email}?${q.join('&')}`;
+}
+
+function mailFor(kind) {
+  const M = CONFIG.mail;
+  if (kind.startsWith('plan:')) {
+    const plan = CONFIG.plans[kind.slice(5)];
+    const name = plan ? plan.name : '';
+    return mailLink(M.plan.subject.replace('{plan}', name), M.plan.body.replace('{plan}', name));
+  }
+  const m = M[kind] || M.default;
+  return mailLink(m.subject, m.body);
+}
+
 /* ==========================================================
    Contacto y precios
    ========================================================== */
 function setupContact() {
   const c = CONFIG.contact;
+  const hasMail = Boolean(c.email);
+  $$('[data-mail]').forEach((a) => {
+    a.hidden = !hasMail;
+    if (hasMail && a.dataset.mail !== 'calc') a.href = mailFor(a.dataset.mail);
+  });
+  $$('[data-no-mail]').forEach((a) => { a.hidden = hasMail; });
   if (c.email) {
     const li = $('[data-if="email"]');
     li.hidden = false;
@@ -256,6 +294,28 @@ function update() {
     : 'Todavía no conviene';
 
   renderFormulas(r, plan);
+  const mailCalc = $('[data-mail="calc"]');
+  if (mailCalc && CONFIG.contact.email) {
+    mailCalc.href = mailLink(CONFIG.mail.calc.subject.replace('{plan}', plan.name), calcMessage(r, plan));
+  }
+}
+
+function calcMessage(r, plan) {
+  const s = state;
+  return [
+    'Hola, Smenos. Hice mi cálculo en su sitio:',
+    `• Plan: ${plan.name}`,
+    `• ${fmtNum.format(s.employees)} empleados, ${fmtNum.format(s.hours)} h/semana buscando, ${money(s.cost)}/h, ${fmtNum.format(s.recover)}% recuperado`,
+    `• Horas recuperadas: ${hours(r.horasRecuperadas)} al año (${fmtInt.format(Math.round(r.jornadas))} jornadas)`,
+    `• Ahorro estimado: ${money(r.ahorroAnual)} al año (${money(r.ahorroMensual)}/mes)`,
+    `• Costo año 1: ${money(r.costoAnio1)} · Neto año 1: ${money(r.netoAnio1)}`,
+    r.conviene
+      ? `• Se recupera en ${fmtDec1.format(r.meses)} meses · Desde el año 2: ${money(r.netoAnio2)} netos al año`
+      : '• Con estos números el plan todavía no conviene',
+    '',
+    '¿Podemos agendar el diagnóstico gratis de 15 minutos?',
+    'Empresa:',
+  ].join('\n');
 }
 
 function renderFormulas(r, plan) {
@@ -271,7 +331,9 @@ function renderFormulas(r, plan) {
       ? `<b>Meses para recuperar</b> = ${money(plan.setup)} ÷ (${money(r.ahorroMensual)} de ahorro − ${money(plan.monthly)} de mensualidad) = ${fmtDec1.format(r.meses)} meses.`
       : `<b>Meses para recuperar</b>: el ahorro mensual (${money(r.ahorroMensual)}) no cubre la mensualidad (${money(plan.monthly)}), así que la implementación no se recupera.`,
   ];
-  items.push('Todos los planes son 100% locales; el cálculo no incluye el costo del equipo.');
+  items.push(state.plan === 'velocidad'
+    ? 'El plan Alta velocidad no incluye el costo del equipo dedicado.'
+    : 'Piloto y Empresa corren en una laptop que ya tienes: no hay costo de equipo.');
   $('#formulas').innerHTML = items.map((t) => `<li><span>${t}</span></li>`).join('');
 }
 

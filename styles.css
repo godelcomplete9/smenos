@@ -46,6 +46,8 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 
+[hidden] { display: none !important; }
+
 a { color: inherit; }
 
 p { margin: 0 0 1em; }
@@ -466,7 +468,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
 input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--paper-2), 0 0 0 7px var(--cenote); }
 
 .segmented {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   background: var(--paper-3); padding: 5px; border-radius: 14px;
 }
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }
@@ -688,6 +690,10 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
   padding: 5px 12px; border-radius: 999px; margin: 0;
 }
 
+.plan-fast { border: 2px solid var(--cenote); }
+.plan-tag-fast { background: var(--cenote); color: var(--paper); }
+.plan-fast .plan-for { color: var(--cenote-deep); font-weight: 700; }
+
 .founders {
   margin-top: 28px;
   display: grid; gap: 20px; align-items: center;
@@ -772,7 +778,11 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
 @media (min-width: 640px) {
   :root { --gutter: 32px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .founders { grid-template-columns: 1fr auto; padding: 32px 36px; }
+  .plan-fast { border: 2px solid var(--cenote); }
+.plan-tag-fast { background: var(--cenote); color: var(--paper); }
+.plan-fast .plan-for { color: var(--cenote-deep); font-weight: 700; }
+
+.founders { grid-template-columns: 1fr auto; padding: 32px 36px; }
 }
 
 @media (min-width: 900px) {
@@ -803,7 +813,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
   .compare td { width: 39%; font-size: 1.02rem; }
   .compare td::before { content: none; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .plan-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
+  .plan-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
   .plan { padding: 34px 30px 28px; }
   .plan-featured { transform: translateY(-12px); }
   .faq-grid { grid-template-columns: .8fr 1.2fr; gap: 64px; }

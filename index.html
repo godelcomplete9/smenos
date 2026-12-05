@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smenos · IA 100% local para empresas en Mérida, Yucatán</title>
-  <meta name="description" content="IA 100% local: un asistente que corre dentro de tu empresa, lee tus Excel, Word, PowerPoint y PDF y te responde en español citando el archivo exacto. Sin nube: tus datos nunca salen. Agencia de IA en Mérida, Yucatán.">
+  <meta name="description" content="IA 100% local: un asistente que corre en una laptop de tu empresa, lee tus Excel, Word, PowerPoint y PDF y te responde en español citando el archivo exacto. Sin nube: tus datos nunca salen. Agencia de IA en Mérida, Yucatán.">
   <link rel="canonical" href="https://godelcomplete9.github.io/smenos/">
   <meta name="theme-color" content="#F5F1E8">
   <meta name="color-scheme" content="light">
@@ -56,6 +56,7 @@
       { "@type": "Country", "name": "México" }
     ],
     "knowsLanguage": "es-MX",
+    "email": "andresulloa97@gmail.com",
     "sameAs": ["https://github.com/godelcomplete9"]
   }
   </script>
@@ -78,7 +79,8 @@
         <a href="#paquetes">Paquetes</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="btn btn-small" href="#calculadora">Calcula tu ahorro</a>
+      <a class="btn btn-small" data-mail="default" href="#contacto" hidden>Diagnóstico gratis</a>
+      <a class="btn btn-small" data-no-mail href="#calculadora">Calcula tu ahorro</a>
     </div>
   </header>
 
@@ -89,7 +91,7 @@
         <div class="hero-copy">
           <p class="eyebrow">IA 100% local · Mérida, Yucatán</p>
           <h1 id="hero-title">Menos tiempo buscando. <em>Más tiempo decidiendo.</em></h1>
-          <p class="lead">Un asistente de IA que <strong>corre dentro de tu empresa</strong>, lee tus Excel, Word, PowerPoint y PDF y te responde en español, citando el archivo exacto de cada dato.</p>
+          <p class="lead">Un asistente de IA que <strong>corre en una laptop de tu empresa</strong>, lee tus Excel, Word, PowerPoint y PDF y te responde en español, citando el archivo exacto de cada dato.</p>
           <p class="local-pill"><span class="pill-dot" aria-hidden="true"></span>Sin nube: tus datos nunca salen de tu oficina.</p>
           <ul class="minus-list" aria-label="Lo que restamos">
             <li><span class="sr-only">Menos </span><span class="strike">horas perdidas</span></li>
@@ -99,18 +101,18 @@
           </ul>
           <p class="motto">Si es menos, es más.</p>
           <div class="hero-actions">
-            <a class="btn" href="#calculadora">
-              Calcula tu ahorro
+            <a class="btn" data-mail="default" href="#contacto" hidden>
+              Diagnóstico gratis de 15 min
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="link-quiet" href="#paquetes">Ver paquetes</a>
+            <a class="link-quiet" href="#calculadora">Calcula tu ahorro</a>
           </div>
         </div>
 
         <figure class="chat" aria-labelledby="chat-cap">
           <div class="chat-head">
             <span class="chat-dot" aria-hidden="true"></span>
-            <span class="chat-title">Tu asistente · en tu servidor</span>
+            <span class="chat-title">Tu asistente · en tu oficina</span>
             <span class="chat-badge" id="chat-cap">Demo con datos de ejemplo</span>
           </div>
           <div class="chat-log" id="chat-log" aria-hidden="true">
@@ -150,7 +152,7 @@
       <div class="wrap">
         <p class="section-label reveal">Nuestro fuerte: IA 100% local</p>
         <h2 id="local-title" class="reveal">Tu información, <em>dentro de tu empresa.</em></h2>
-        <p class="section-intro reveal">Todos nuestros planes corren en un equipo dentro de tu oficina. No usamos la nube: tus documentos no se envían a ningún servicio de IA externo. Así se compara:</p>
+        <p class="section-intro reveal">Todos nuestros planes corren dentro de tu oficina: en una laptop de tu empresa o, si buscas máxima velocidad, en un equipo que configuramos para ti. No usamos la nube: tus documentos no se envían a ningún servicio de IA externo. Así se compara:</p>
 
         <div class="table-wrap reveal">
           <table class="compare">
@@ -297,6 +299,7 @@
               </div>
             </dl>
             <p class="verdict" id="r-verdict" hidden></p>
+            <a class="btn btn-block" data-mail="calc" href="#contacto" hidden>Enviar mi cálculo por correo</a>
             <p class="disclaimer">Estimación ilustrativa; cada empresa es distinta. Precios «desde», en MXN + IVA.</p>
           </div>
         </div>
@@ -319,12 +322,12 @@
           <li class="step reveal">
             <span class="step-n" aria-hidden="true">01</span>
             <h3>Diagnóstico gratis</h3>
-            <p>15 minutos por videollamada. Vemos dónde vive tu información y si el asistente te conviene. Si no conviene, te lo decimos.</p>
+            <p>15 minutos por videollamada. Vemos dónde vive tu información, revisamos que tu laptop sirva y si el asistente te conviene. Si no conviene, te lo decimos.</p>
           </li>
           <li class="step reveal">
             <span class="step-n" aria-hidden="true">02</span>
             <h3>Instalamos y conectamos</h3>
-            <p>Instalamos el asistente en un equipo dentro de tu empresa y lo conectamos a tus carpetas compartidas, Google Drive o SharePoint. Definimos quién puede ver qué.</p>
+            <p>Instalamos el asistente en una laptop de tu empresa (o en un equipo dedicado, en el plan Alta velocidad) y lo conectamos a tus carpetas compartidas, Google Drive o SharePoint. Definimos quién puede ver qué.</p>
           </li>
           <li class="step reveal">
             <span class="step-n" aria-hidden="true">03</span>
@@ -342,9 +345,11 @@
               <li><b>Respuesta:</b> cada pregunta recupera los fragmentos más relevantes y un <b>LLM</b> redacta la respuesta solo con ellos, citando archivo, hoja o página.</li>
               <li><b>Conectores:</b> carpetas compartidas (SMB), Google Drive y SharePoint/OneDrive (Microsoft Graph), con sincronización incremental.</li>
               <li><b>Permisos:</b> control de acceso por rol; el índice filtra lo que cada usuario puede consultar.</li>
-              <li><b>Todo local, en cualquier plan:</b> modelos de pesos abiertos (inferencia y embeddings) en un equipo con GPU dentro de tu red. Ninguna consulta ni documento se envía a APIs de IA externas.</li>
+              <li><b>Todo local, en cualquier plan:</b> modelos de pesos abiertos (inferencia y embeddings) dentro de tu red. Ninguna consulta ni documento se envía a APIs de IA externas.</li>
+              <li><b>Piloto y Empresa:</b> un modelo MoE (mezcla de expertos) de la familia Qwen, de ~35B parámetros, en una laptop de la empresa, con inferencia por lotes (batching) a ~10 tokens/s.</li>
+              <li><b>Alta velocidad:</b> un equipo dedicado que configuramos para correr un modelo MoE rápido de la familia Qwen (tipo «Flash») con baja latencia y más usuarios simultáneos.</li>
               <li><b>Origen en la nube:</b> si tus archivos viven en Google Drive o SharePoint, el equipo local los descarga para indexarlos; el procesamiento ocurre dentro de tu red.</li>
-              <li><b>Equipo:</b> te recomendamos el hardware según el volumen de archivos y usuarios.</li>
+              <li><b>Equipo:</b> en el diagnóstico revisamos que la laptop cumpla (memoria y procesador); para Alta velocidad te recomendamos el hardware.</li>
             </ul>
           </div>
         </details>
@@ -356,21 +361,22 @@
       <div class="wrap">
         <p class="section-label reveal">Paquetes</p>
         <h2 id="plans-title" class="reveal">Todos los planes, <em>100% locales.</em></h2>
-        <p class="section-intro reveal">Cambia el alcance, no la privacidad: en ambos, todo corre dentro de tu empresa. Precios «desde», en pesos mexicanos más IVA: una implementación y una mensualidad fija. El equipo se cotiza aparte y te lo recomendamos.</p>
+        <p class="section-intro reveal">Cambia el alcance y la velocidad, no la privacidad: en los tres, todo corre dentro de tu empresa. Piloto y Empresa usan una laptop que ya tienes, sin comprar equipo. Precios «desde», en pesos mexicanos más IVA: una implementación y una mensualidad fija.</p>
 
         <div class="plan-grid">
           <article class="plan reveal" aria-labelledby="p-piloto">
             <h3 id="p-piloto" data-plan-name="piloto">Piloto</h3>
             <p class="plan-for">Para probar en un área.</p>
             <p class="price"><span class="from">desde</span> <span class="amount" data-price="piloto.setup">$25,000</span></p>
-            <p class="price-monthly">+ <span data-price="piloto.monthly">$3,500</span>/mes + equipo</p>
+            <p class="price-monthly">+ <span data-price="piloto.monthly">$3,500</span>/mes</p>
             <ul class="plan-list">
-              <li>Corre en un equipo dentro de tu empresa</li>
+              <li>Corre en una laptop de tu empresa</li>
               <li>Un área: ventas, administración u operaciones</li>
               <li>Hasta ~500 archivos</li>
               <li>Listo en 2–3 semanas</li>
               <li>Cada respuesta con su fuente</li>
             </ul>
+            <a class="btn btn-ghost" data-mail="plan:piloto" href="#contacto" hidden>Pedir diagnóstico</a>
           </article>
 
           <article class="plan plan-featured reveal" aria-labelledby="p-empresa">
@@ -378,16 +384,31 @@
             <h3 id="p-empresa" data-plan-name="empresa">Empresa</h3>
             <p class="plan-for">Para toda la empresa.</p>
             <p class="price"><span class="from">desde</span> <span class="amount" data-price="empresa.setup">$50,000</span></p>
-            <p class="price-monthly">+ <span data-price="empresa.monthly">$6,000</span>/mes + equipo</p>
+            <p class="price-monthly">+ <span data-price="empresa.monthly">$6,000</span>/mes</p>
             <ul class="plan-list">
-              <li>Corre en un equipo dentro de tu empresa</li>
+              <li>Corre en una laptop de tu empresa</li>
               <li>Todas las áreas</li>
               <li>Permisos por rol</li>
               <li>Sincronización automática con tus carpetas, Drive o SharePoint</li>
               <li>Mantenimiento incluido</li>
             </ul>
+            <a class="btn" data-mail="plan:empresa" href="#contacto" hidden>Pedir diagnóstico</a>
           </article>
 
+          <article class="plan plan-fast reveal" aria-labelledby="p-velocidad">
+            <p class="plan-tag plan-tag-fast">Baja latencia</p>
+            <h3 id="p-velocidad" data-plan-name="velocidad">Alta velocidad</h3>
+            <p class="plan-for">Plan de baja latencia y alta velocidad.</p>
+            <p class="price"><span class="from">desde</span> <span class="amount" data-price="velocidad.setup">$80,000</span></p>
+            <p class="price-monthly">+ <span data-price="velocidad.monthly">$10,000</span>/mes + equipo</p>
+            <ul class="plan-list">
+              <li>Configuramos un equipo dedicado dentro de tu empresa</li>
+              <li>Respuestas casi al instante</li>
+              <li>Más personas preguntando a la vez, sin esperas</li>
+              <li>Todo lo del plan Empresa</li>
+            </ul>
+            <a class="btn btn-ghost" data-mail="plan:velocidad" href="#contacto" hidden>Pedir diagnóstico</a>
+          </article>
         </div>
 
         <aside class="founders reveal" aria-labelledby="founders-title">
@@ -396,6 +417,7 @@
             <h3 id="founders-title">Los primeros 3 pilotos tienen precio especial.</h3>
             <p>A cambio, te pedimos un testimonio y permiso para publicar tu caso. Somos nuevos y lo decimos claro: preferimos ganarnos tu confianza con resultados que con promesas.</p>
           </div>
+          <a class="btn" data-mail="founders" href="#contacto" hidden>Quiero ser fundador</a>
         </aside>
 
         <p class="extra reveal"><span class="extra-mark" aria-hidden="true">+</span> También automatizamos procesos con agentes de IA locales, siempre supervisados por una persona.</p>
@@ -416,11 +438,15 @@
           </details>
           <details class="reveal">
             <summary>¿Necesito comprar un servidor?</summary>
-            <p>Sí: en todos los planes el asistente corre en un equipo dentro de tu empresa. Te recomendamos el adecuado para tu volumen de archivos y usuarios, y se cotiza aparte.</p>
+            <p>No. Piloto y Empresa corren en una laptop que ya tenga tu empresa; en el diagnóstico revisamos que cumpla. Solo el plan Alta velocidad usa un equipo dedicado, que te recomendamos y configuramos.</p>
+          </details>
+          <details class="reveal">
+            <summary>¿Qué tan rápido responde?</summary>
+            <p>En Piloto y Empresa, la respuesta se escribe a ritmo de lectura (unas 7 palabras por segundo), suficiente para el día a día. Si muchas personas preguntan a la vez o necesitas respuestas casi instantáneas, el plan Alta velocidad es para ti.</p>
           </details>
           <details class="reveal">
             <summary>¿Funciona sin internet?</summary>
-            <p>Sí. Como todo corre en tu equipo, sigue funcionando dentro de tu red aunque se caiga el internet.</p>
+            <p>Sí. Como todo corre en tu laptop o en tu equipo, sigue funcionando dentro de tu red aunque se caiga el internet.</p>
           </details>
           <details class="reveal">
             <summary>¿Y si la IA no encuentra algo?</summary>
@@ -428,11 +454,11 @@
           </details>
           <details class="reveal">
             <summary>¿Qué pasa si cambia un archivo?</summary>
-            <p>El asistente toma la versión nueva al sincronizar. En el plan Empresa la sincronización es automática; en el Piloto acordamos contigo la frecuencia. Como cada respuesta muestra su archivo, siempre sabes de dónde viene el dato.</p>
+            <p>El asistente toma la versión nueva al sincronizar. En Empresa y Alta velocidad la sincronización es automática; en el Piloto acordamos contigo la frecuencia. Como cada respuesta muestra su archivo, siempre sabes de dónde viene el dato.</p>
           </details>
           <details class="reveal">
             <summary>¿Cuánto tarda la implementación?</summary>
-            <p>El Piloto queda listo en 2 a 3 semanas. En Empresa depende del número de áreas y archivos y de la entrega del equipo; después del diagnóstico te damos una fecha concreta.</p>
+            <p>El Piloto queda listo en 2 a 3 semanas. En Empresa depende del número de áreas y archivos, y en Alta velocidad también de la entrega del equipo; después del diagnóstico te damos una fecha concreta.</p>
           </details>
           <details class="reveal">
             <summary>¿Quién puede ver qué?</summary>
