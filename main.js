@@ -28,12 +28,13 @@ const CONFIG = {
 
   // Precios "desde", MXN + IVA
   plans: {
-    piloto:  { name: 'Piloto',     setup: 25000, monthly: 3500,
-               note: 'Piloto: cuenta solo a los empleados del área del piloto (hasta ~500 archivos).' },
-    empresa: { name: 'Empresa',    setup: 50000, monthly: 6000,
-               note: 'Empresa: toda la empresa, con permisos por rol y sincronización automática.' },
-    local:   { name: '100% local', setup: 90000, monthly: 10000,
-               note: '100% local: el cálculo no incluye el costo del servidor (equipo).' },
+    // Todos los planes son 100% locales; el equipo se cotiza aparte.
+    piloto:   { name: 'Piloto',            setup: 25000, monthly: 3500,
+                note: 'Piloto: cuenta solo a los empleados del área del piloto (hasta ~500 archivos). No incluye el equipo.' },
+    empresa:  { name: 'Empresa',           setup: 50000, monthly: 6000,
+                note: 'Empresa: toda la empresa, con permisos por rol y sincronización automática. No incluye el equipo.' },
+    dedicado: { name: 'Servidor dedicado', setup: 90000, monthly: 10000,
+                note: 'Servidor dedicado: para mucho volumen o varias sucursales. No incluye el equipo.' },
   },
 
   calculator: {
@@ -305,14 +306,14 @@ function renderFormulas(r, plan) {
       ? `<b>Meses para recuperar</b> = ${money(plan.setup)} ÷ (${money(r.ahorroMensual)} de ahorro − ${money(plan.monthly)} de mensualidad) = ${fmtDec1.format(r.meses)} meses.`
       : `<b>Meses para recuperar</b>: el ahorro mensual (${money(r.ahorroMensual)}) no cubre la mensualidad (${money(plan.monthly)}), así que la implementación no se recupera.`,
   ];
-  if (state.plan === 'local') items.push('El plan 100% local no incluye el costo del servidor (equipo).');
+  items.push('Todos los planes son 100% locales; el cálculo no incluye el costo del equipo.');
   $('#formulas').innerHTML = items.map((t) => `<li><span>${t}</span></li>`).join('');
 }
 
 function calcMessage(r, plan) {
   const s = state;
   const lines = [
-    'Hola, Smenos. Hice mi cálculo en su sitio:',
+    'Hola, Smenos. Hice mi cálculo en su sitio (IA 100% local):',
     `• Plan: ${plan.name}`,
     `• ${fmtNum.format(s.employees)} empleados, ${fmtNum.format(s.hours)} h/semana buscando, ${money(s.cost)}/h, ${fmtNum.format(s.recover)}% recuperado`,
     `• Horas recuperadas: ${hours(r.horasRecuperadas)} al año (${fmtInt.format(Math.round(r.jornadas))} jornadas)`,
@@ -321,6 +322,7 @@ function calcMessage(r, plan) {
     r.conviene
       ? `• Se recupera en ${fmtDec1.format(r.meses)} meses · Desde el año 2: ${money(r.netoAnio2)} netos al año`
       : '• Con estos números el plan todavía no conviene',
+    '• Sin incluir el equipo',
     '¿Platicamos?',
   ];
   return lines.join('\n');
