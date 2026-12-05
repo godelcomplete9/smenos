@@ -72,7 +72,8 @@ const CONFIG = {
     },
   ],
 
-  // Repos públicos de IA (estrellas reales al publicar; se actualizan solas al cargar)
+  // Repos públicos de IA. Estrellas reales al 5 de diciembre de 2026; actualízalas aquí
+  // (gh repo list godelcomplete9 --json name,stargazerCount).
   repos: [
     { name: 'deepsearch-academic', stars: 187,
       desc: 'Búsqueda profunda con más de 1,000 referencias, inferencia local y generación de reportes.' },
@@ -406,18 +407,6 @@ function setupRepos() {
       <span class="repo-desc">${r.desc}</span>
     </a></li>`).join('');
 
-  // Actualiza las estrellas con el dato en vivo (si la API responde)
-  if (!('fetch' in window)) return;
-  CONFIG.repos.forEach((r) => {
-    fetch(`https://api.github.com/repos/${user}/${r.name}`, { headers: { Accept: 'application/vnd.github+json' } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data || typeof data.stargazers_count !== 'number') return;
-        const el = $(`[data-repo="${r.name}"]`);
-        if (el) el.innerHTML = `<span class="sr-only">Estrellas: </span>${fmtInt.format(data.stargazers_count)}`;
-      })
-      .catch(() => {});
-  });
 }
 
 /* ==========================================================
